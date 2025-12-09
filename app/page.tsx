@@ -196,6 +196,13 @@ export default function Page() {
     fetchSuggestions(query);
   }, [query, selected]);
 
+  // Update map view when coords change
+  useEffect(() => {
+    if (coords && mapRef.current) {
+      mapRef.current.flyTo([coords.lat, coords.lon], 15);
+    }
+  }, [coords]);
+
   async function geocodeAndShow(q: string) {
     if (!q) return;
     setIsGeocoding(true);
